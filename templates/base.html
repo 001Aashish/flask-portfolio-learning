@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Modular Utility{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-800">
+  <nav class="bg-white shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center space-x-8">
+          <a href="/" class="font-semibold text-xl text-blue-600">Modular Utility</a>
+          <div class="hidden sm:flex sm:space-x-4">
+            <a href="/" class="px-3 py-2 border-b-2 transition-colors {{ 'text-blue-600 border-blue-600' if page=='home' else 'text-gray-700 border-transparent hover:text-blue-600' }}">Home</a>
+            <a href="/projects" class="px-3 py-2 border-b-2 transition-colors {{ 'text-blue-600 border-blue-600' if page=='projects' else 'text-gray-700 border-transparent hover:text-blue-600' }}">Projects</a>
+            <a href="/skills" class="px-3 py-2 border-b-2 transition-colors {{ 'text-blue-600 border-blue-600' if page=='skills' else 'text-gray-700 border-transparent hover:text-blue-600' }}">Skills</a>
+            <a href="/contact" class="px-3 py-2 border-b-2 transition-colors {{ 'text-blue-600 border-blue-600' if page=='contact' else 'text-gray-700 border-transparent hover:text-blue-600' }}">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto p-6">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="text-center text-sm text-gray-500 py-6">&copy; 2025 Modular Utility</footer>
+</body>
+</html>
